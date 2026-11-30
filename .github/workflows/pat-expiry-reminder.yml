@@ -21,8 +21,8 @@ jobs:
         with:
           script: |
             const EXPIRY = '2027-07-06';   // GH_PAT expiry — UPDATE on each rotation
-            // PLACEHOLDER: Klaas sets DISPATCH_EXPIRY when the uptime-dispatch PAT is minted (context-infra #391).
-            const DISPATCH_EXPIRY = '2099-01-01';
+            // uptime-dispatch PAT expiry — UPDATE on each rotation
+            const DISPATCH_EXPIRY = '2027-12-01';
             const LEAD_DAYS = 35;          // open the reminder this many days before expiry
             const { owner, repo } = context.repo;
 
