@@ -21,7 +21,7 @@ jobs:
         with:
           script: |
             const EXPIRY = '2027-07-06';   // GH_PAT expiry — UPDATE on each rotation
-            // PLACEHOLDER — Klaas sets DISPATCH_EXPIRY when the uptime-dispatch PAT is minted (context-infra #391).
+            // PLACEHOLDER: Klaas sets DISPATCH_EXPIRY when the uptime-dispatch PAT is minted (context-infra #391).
             const DISPATCH_EXPIRY = '2099-01-01';
             const LEAD_DAYS = 35;          // open the reminder this many days before expiry
             const { owner, repo } = context.repo;
@@ -29,10 +29,10 @@ jobs:
             async function maybeRemind({ expiry, titlePrefix, secretName, failureDetail, rotateSteps }) {
               const days = Math.floor((new Date(expiry + 'T00:00:00Z') - new Date()) / 86400000);
               core.info(`Days until ${secretName} expiry (${expiry}): ${days}`);
-              if (days > LEAD_DAYS) { core.info(`Outside the reminder window for ${secretName} — nothing to do.`); return; }
+              if (days > LEAD_DAYS) { core.info(`Outside the reminder window for ${secretName}, nothing to do.`); return; }
               const title = `${titlePrefix} (expires ${expiry})`;
               const open = await github.rest.issues.listForRepo({ owner, repo, state: 'open', per_page: 100 });
-              if (open.data.some(i => i.title === title)) { core.info(`Reminder already open for ${secretName} — nothing to do.`); return; }
+              if (open.data.some(i => i.title === title)) { core.info(`Reminder already open for ${secretName}, nothing to do.`); return; }
               const body = [
                 `The **\`${secretName}\`** expires on **${expiry}** (~${days} days).`,
                 ``,
@@ -66,7 +66,8 @@ jobs:
               failureDetail: 'the in-cluster CronJob can no longer trigger Uptime CI via `repository_dispatch`, and probe gaps grow until it is fixed.',
               rotateSteps: [
                 'Mint a new fine-grained PAT restricted to `klevox-context/status` with **Contents: read+write** (repository_dispatch only).',
-                'Store it in OKMS and sync the cluster ExternalSecret per context-infra observability docs.',
+                'Store it in OKMS as `shared__STATUS_UPTIME_DISPATCH_TOKEN` (syncs to Secret `status-uptime-dispatch`, key `token`).',
+                'If used by Actions, update the **`STATUS_MAINTENANCE_TOKEN`** repo secret (Settings, Secrets and variables, Actions).',
                 'Update `DISPATCH_EXPIRY` in `.github/workflows/pat-expiry-reminder.yml` to the new expiry, then close this issue.',
               ],
             });
