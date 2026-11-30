@@ -17,7 +17,7 @@ status-website:
   cname: status.aibuku.com
   name: aibuku.com status
   introTitle: "**aibuku.com** service status"
-  introMessage: Live uptime for the aibuku.com API, auth broker, MCP gateway, and portal. Probed independently from GitHub every 5 minutes.
+  introMessage: Live uptime for the aibuku.com API, auth broker, MCP gateway, and portal. Endpoints are probed from GitHub Actions, externally to production. Planned maintenance is posted as maintenance issues.
   navbar:
     - title: Status
       href: /
