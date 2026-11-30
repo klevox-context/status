@@ -21,7 +21,7 @@ jobs:
         with:
           script: |
             const EXPIRY = '2027-07-06';   // GH_PAT expiry — UPDATE on each rotation
-            // uptime-dispatch PAT expiry — UPDATE on each rotation
+            // uptime-dispatch PAT expiry: UPDATE on each rotation
             const DISPATCH_EXPIRY = '2027-12-01';
             const LEAD_DAYS = 35;          // open the reminder this many days before expiry
             const { owner, repo } = context.repo;
